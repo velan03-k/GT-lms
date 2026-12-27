@@ -1,0 +1,30 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; overflow-x: hidden; }
+a { color: inherit; }
+
+.gradient-text {
+  background: linear-gradient(100deg, #7C3AED, #EC4899, #2563EB, #7C3AED);
+  background-size: 300% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: shift 10s ease-in-out infinite;
+}
+.animated-gradient {
+  background: linear-gradient(120deg, #7C3AED, #2563EB, #EC4899, #6366F1);
+  background-size: 300% 300%;
+  animation: shift 14s ease-in-out infinite;
+}
+.blob { position: absolute; border-radius: 50%; filter: blur(70px); pointer-events: none; animation: drift 16s ease-in-out infinite; }
+.float { animation: float 6s ease-in-out infinite; }
+.zoom-img { overflow: hidden; }
+.zoom-img > * { transition: transform .45s ease; }
+.hover-card:hover .zoom-img > * { transform: scale(1.08); }
+
+@keyframes shift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes drift { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(30px, -40px) scale(1.12); } }
+@keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -14px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+}
