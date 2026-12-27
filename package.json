@@ -4,7 +4,7 @@
   "description": "LearnSphere interactive LMS demo",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node ./node_modules/vite/bin/vite.js build",
     "build:single": "vite build --mode single",
     "preview": "vite preview"
   },
